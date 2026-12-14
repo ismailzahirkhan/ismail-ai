@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ismail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--side:light-dark(#f4f4f2,#1a1b1f);--ink:light-dark(#16171a,#ececee);--mute:light-dark(#686b73,#9a9da6);--line:light-dark(#e3e3e0,#2c2e34);--bub:light-dark(#f1f1ee,#24262c);--acc:#ff5a1f;--accink:#fff;--code:light-dark(#f6f6f4,#1c1d22)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+pre{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:.88em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);height:100dvh}
+aside{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;padding:4px 6px}
+.logo{width:30px;height:30px;flex:none}
+.new{display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600}
+.list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px;margin:6px -4px}
+.list h4{margin:10px 8px 4px;font-size:13px;color:var(--mute);font-weight:500}
+.item{display:flex;align-items:center;border-radius:10px}
+.item button.t{flex:1;text-align:left;padding:9px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;min-height:40px}
+.item.on,.item:hover{background:var(--bub)}
+.item .x{opacity:0;width:36px;height:36px;color:var(--mute);border-radius:8px}
+.item:hover .x,.item.on .x{opacity:1}
+.scrim{display:none}
+@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}aside{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);z-index:20;transform:translateX(-100%);transition:transform .2s}.app.open aside{transform:none}.app.open .scrim{display:block;position:fixed;inset:0;background:#0006;z-index:10}}
+
+main{display:flex;flex-direction:column;height:100dvh;position:relative}
+.top{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);min-height:56px}
+.top h1{font-size:16px;font-weight:600;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:none;width:44px;height:44px;border-radius:10px}
+@media(max-width:800px){.menu{display:grid;place-items:center}}
+.model{font-size:14px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;min-height:40px}
+.feed{flex:1;overflow-y:auto}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 40px}
+.msg{margin:0 0 26px;display:flex;gap:14px}
+.msg.u{flex-direction:column;align-items:flex-end;gap:6px}
+.msg.u .b{background:var(--bub);padding:10px 16px;border-radius:20px 20px 6px 20px;max-width:85%;white-space:pre-wrap}
+.av{width:30px;height:30px;flex:none;margin-top:2px}
+.msg.a .b{flex:1}
+.b p{margin:0 0 .8em}.b p:last-child{margin-bottom:0}
+.b h2,.b h3,.b h4{margin:1.1em 0 .4em;line-height:1.25}.b h2{font-size:21px}.b h3{font-size:18px}.b h4{font-size:16px}
+.b ul,.b ol{margin:0 0 .8em;padding-left:1.4em}.b li{margin:.2em 0}
+.b :not(pre)>code{background:var(--code);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+.b blockquote{margin:0 0 .8em;border-left:3px solid var(--acc);padding-left:12px;color:var(--mute)}
+.cb{border:1px solid var(--line);border-radius:12px;margin:0 0 .9em;overflow:hidden;background:var(--code)}
+.cb .h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);padding:4px 6px 4px 12px;border-bottom:1px solid var(--line)}
+.cb .h button{padding:6px 10px;border-radius:8px;font-size:13px}
+.cb .h button:hover{background:var(--bub)}
+.cb pre{margin:0;padding:12px 14px;font-size:14px;line-height:1.5}
+.b table{border-collapse:collapse;margin:0 0 .9em;display:block;overflow-x:auto;font-size:15px}
+.b th,.b td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.b a{color:var(--acc)}
+.tools{display:flex;gap:2px;margin-top:6px}
+.tools button{width:36px;height:36px;border-radius:8px;color:var(--mute);display:grid;place-items:center}
+.tools button:hover{background:var(--bub);color:var(--ink)}
+.status{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin-bottom:8px}
+.status svg{flex:none}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.srcs a{display:inline-flex;align-items:center;gap:6px;max-width:240px;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcs a:hover{border-color:var(--acc)}
+.files{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.files img{width:120px;height:120px;object-fit:cover;border-radius:12px;display:block}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;max-width:240px;background:var(--bg)}
+.chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip i{font-style:normal;font-size:11px;font-weight:700;background:var(--acc);color:#fff;border-radius:6px;padding:2px 6px;flex:none}
+.dots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--mute);animation:bl 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.err{color:#d6331f;font-size:15px}
+.hello{min-height:calc(100dvh - 260px);display:grid;place-content:center;text-align:center;padding:20px}
+.hello svg{width:72px;height:72px;margin:0 auto 18px}
+.hello h2{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.02em}
+.hello p{color:var(--mute);margin:0 0 26px}
+.sugg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;max-width:640px;margin:0 auto}
+.sugg button{text-align:left;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px;font-size:15px;background:var(--bg)}
+.sugg button b{display:block;font-weight:600}
+.sugg button span{color:var(--mute);font-size:14px}
+.sugg button:hover{border-color:var(--acc)}
+
+.comp{padding:0 18px 16px}
+.box{max-width:780px;margin:0 auto;border:1px solid var(--line);border-radius:22px;background:var(--bg);box-shadow:0 4px 24px #0000000d;padding:10px 10px 8px 16px}
+.box:focus-within{border-color:var(--mute)}
+.box.drag{border-color:var(--acc);border-style:dashed}
+.box textarea{width:100%;border:0;outline:0;resize:none;background:none;font-size:16px;line-height:1.5;max-height:220px;padding:6px 0}
+.row{display:flex;align-items:center;gap:6px}
+.row .sp{flex:1}
+.ib{height:40px;min-width:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--mute);padding:0 8px;font-size:14px}
+.ib:hover{background:var(--bub);color:var(--ink)}
+.ib.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.send{width:40px;height:40px;border-radius:12px;background:var(--acc);color:var(--accink);display:grid;place-items:center}
+.send:disabled{opacity:.35;cursor:default}
+.pend{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+.pend>div{position:relative}
+.pend img{width:56px;height:56px;object-fit:cover;border-radius:10px;display:block}
+.pend .chip{height:56px}
+.pend button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;line-height:1}
+.note{text-align:center;font-size:13px;color:var(--mute);margin-top:8px}
+
+.gate{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;z-index:50;padding:20px}
+.gate.show{display:grid}
+.gate form{width:min(380px,100%);text-align:center}
+.gate svg{width:64px;height:64px;margin-bottom:14px}
+.gate h2{margin:0 0 6px;font-size:28px}
+.gate p{color:var(--mute);margin:0 0 18px}
+.gate input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--bg);text-align:center}
+.gate button{width:100%;margin-top:10px;min-height:48px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600}
+.gate .e{color:#d6331f;font-size:14px;min-height:22px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside>
+  <div class="brand"><svg class="logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="var(--acc)"/><text x="16" y="21.5" text-anchor="middle" font-family="Instrument Sans,system-ui,sans-serif" font-weight="700" font-size="16" fill="#fff" class="ini">I</text></svg><span id="bname">Ismail</span></div>
+  <button class="new" id="newBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
+  <nav class="list" id="list" aria-label="Conversations"></nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main>
+  <div class="top">
+    <button class="menu" id="menuBtn" aria-label="Open conversations"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <h1 id="title">New chat</h1>
+    <select class="model" id="model" aria-label="Model" hidden></select>
+  </div>
+  <div class="feed" id="feed"><div class="wrap" id="msgs"></div></div>
+  <div class="comp">
+    <form class="box" id="form">
+      <div class="pend" id="pend"></div>
+      <textarea id="inp" rows="1" placeholder="Message Ismail…" aria-label="Message"></textarea>
+      <div class="row">
+        <button type="button" class="ib" id="attach" aria-label="Attach files" title="Attach images, PDFs or text files"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg></button>
+        <input type="file" id="file" multiple hidden accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,.pdf,.txt,.md,.csv,.json,.xml,.html,.css,.js,.ts,.py,.java,.c,.cpp,.cs,.php,.rb,.go,.rs,.sql,.yaml,.yml,.log">
+        <button type="button" class="ib on" id="web" aria-pressed="true" title="Web search" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Search</button>
+        <span class="sp"></span>
+        <button type="submit" class="send" id="send" aria-label="Send" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </div>
+    </form>
+    <div class="note" id="note">Ismail is an AI and can make mistakes. Check important info.</div>
+  </div>
+</main>
+</div>
+
+<div class="gate" id="gate">
+  <form id="gateForm">
+    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="var(--acc)"/><text x="16" y="21.5" text-anchor="middle" font-family="Instrument Sans,system-ui,sans-serif" font-weight="700" font-size="16" fill="#fff" class="ini">I</text></svg>
+    <h2 id="gateTitle">Welcome</h2>
+    <p>Enter your access code to start chatting.</p>
+    <input id="code" type="password" autocomplete="current-password" aria-label="Access code" placeholder="Access code">
+    <button type="submit">Continue</button>
+    <div class="e" id="gateErr"></div>
+  </form>
+</div>
+
+<script>
+{
+// ===== Customize these =====
+const WELCOME="I can answer questions, write, translate, explain, code, read your files and images, and search the web.";
+const SUGGESTIONS=[
+  ["Explain","Explain how the stock market works, simply"],
+  ["Write","Write a professional email asking for a salary review"],
+  ["Latest news","What's the latest technology news today?"],
+  ["Code","Write a Python script that renames photos by date"]
+];
+// ============================
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let conf={name:"Ismail",models:["fast"],defaultModel:"fast",webSearch:false,needsCode:false};
+let chats=store.get("ismail.chats",[]);
+let cur=store.get("ismail.cur",null);
+let code=store.get("ismail.code","");
+let busy=false,ctrl=null,pending=[];
+const MODEL_LABEL={fast:"Fast",smart:"Smart",best:"Best"};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function inline(s){
+  return s.replace(/`([^`]+)`/g,(m,c)=>"<code>"+c+"</code>")
+   .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+   .replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>")
+   .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function md(src){
+  const codes=[];
+  src=src.replace(/```(\w*)\n?([\s\S]*?)(```|$)/g,(m,l,c)=>{codes.push({l,c:c.replace(/\n$/,"")});return "\u0000"+(codes.length-1)+"\u0000"});
+  const lines=esc(src).split("\n");let out="",list=null,para=[];
+  const flush=()=>{if(para.length){out+="<p>"+inline(para.join("<br>"))+"</p>";para=[]}};
+  const close=()=>{if(list){out+="</"+list+">";list=null}};
+  for(let i=0;i<lines.length;i++){
+    const ln=lines[i];let m;
+    if(m=ln.match(/^\u0000(\d+)\u0000$/)){flush();close();const k=codes[+m[1]];out+='<div class="cb"><div class="h"><span>'+(esc(k.l)||"code")+'</span><button data-copy="'+m[1]+'">Copy</button></div><pre><code>'+esc(k.c)+"</code></pre></div>";continue}
+    if(m=ln.match(/^(#{1,4})\s+(.*)/)){flush();close();const n=Math.min(4,m[1].length+1);out+="<h"+n+">"+inline(m[2])+"</h"+n+">";continue}
+    if(/^\|.*\|\s*$/.test(ln)&&lines[i+1]&&/^\|[\s:|-]+\|\s*$/.test(lines[i+1])){flush();close();
+      const cells=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>inline(c.trim()));
+      out+="<table><thead><tr>"+cells(ln).map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>";i+=2;
+      while(i<lines.length&&/^\|.*\|\s*$/.test(lines[i])){out+="<tr>"+cells(lines[i]).map(c=>"<td>"+c+"</td>").join("")+"</tr>";i++}
+      i--;out+="</tbody></table>";continue}
+    if(m=ln.match(/^\s*[-*•]\s+(.*)/)){flush();if(list!=="ul"){close();out+="<ul>";list="ul"}out+="<li>"+inline(m[1])+"</li>";continue}
+    if(m=ln.match(/^\s*\d+[.)]\s+(.*)/)){flush();if(list!=="ol"){close();out+="<ol>";list="ol"}out+="<li>"+inline(m[1])+"</li>";continue}
+    if(m=ln.match(/^&gt;\s?(.*)/)){flush();close();out+="<blockquote>"+inline(m[1])+"</blockquote>";continue}
+    if(!ln.trim()){flush();close();continue}
+    close();para.push(ln);
+  }
+  flush();close();
+  return {html:out,codes};
+}
+
+const AV=()=>'<svg class="av" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="var(--acc)"/><text x="16" y="21.5" text-anchor="middle" font-family="Instrument Sans,system-ui,sans-serif" font-weight="700" font-size="16" fill="#fff">'+esc((conf.name[0]||"I").toUpperCase())+'</text></svg>';
+const ICO={copy:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',redo:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></svg>',stop:'<svg width="16" height="16" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',send:$("send").innerHTML,globe:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'};
+
+const chat=()=>chats.find(c=>c.id===cur);
+// Files are kept in memory only (too big for browser storage); after a reload, only their names remain.
+const save=()=>{store.set("ismail.chats",chats.map(c=>({id:c.id,title:c.title,msgs:c.msgs.filter(m=>!m.err).map(m=>({role:m.role,content:m.content,sources:m.sources,files:m.files&&m.files.map(f=>({name:f.name,kind:f.kind}))}))})));store.set("ismail.cur",cur)};
+
+function applyConf(){
+  $("bname").textContent=conf.name;document.title=conf.name;
+  $("inp").placeholder="Message "+conf.name+"…";
+  $("note").textContent=conf.name+" is an AI and can make mistakes. Check important info.";
+  $("gateTitle").textContent=conf.name;
+  document.querySelectorAll(".ini").forEach(t=>t.textContent=(conf.name[0]||"I").toUpperCase());
+  const sel=$("model");sel.textContent="";
+  conf.models.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=MODEL_LABEL[k]||k;sel.appendChild(o)});
+  const saved=store.get("ismail.model",conf.defaultModel);sel.value=conf.models.includes(saved)?saved:conf.defaultModel;
+  sel.hidden=conf.models.length<2;
+  $("web").hidden=!conf.webSearch;
+  if(conf.webSearch)setWeb(store.get("ismail.web",true));
+}
+function setWeb(on){const b=$("web");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);store.set("ismail.web",on)}
+$("web").onclick=()=>setWeb($("web").getAttribute("aria-pressed")!=="true");
+$("model").onchange=e=>store.set("ismail.model",e.target.value);
+
+function renderList(){
+  const L=$("list");L.textContent="";
+  if(!chats.length)return;
+  const h=document.createElement("h4");h.textContent="Recent";L.appendChild(h);
+  for(const c of chats){
+    const d=document.createElement("div");d.className="item"+(c.id===cur?" on":"");
+    const t=document.createElement("button");t.className="t";t.textContent=c.title||"New chat";t.onclick=()=>{if(busy)return;cur=c.id;save();render();$("app").classList.remove("open")};
+    const x=document.createElement("button");x.className="x";x.setAttribute("aria-label","Delete chat");x.textContent="✕";
+    x.onclick=()=>{if(busy&&c.id===cur)return;chats=chats.filter(z=>z.id!==c.id);if(cur===c.id)cur=chats[0]?chats[0].id:null;save();render()};
+    d.append(t,x);L.appendChild(d);
+  }
+}
+
+function fileChip(f){const d=document.createElement("div");d.className="chip";const i=document.createElement("i");i.textContent=f.kind==="pdf"?"PDF":f.kind==="image"?"IMG":(f.name.split(".").pop()||"TXT").toUpperCase().slice(0,4);const s=document.createElement("span");s.textContent=f.name;d.append(i,s);return d}
+
+function msgEl(m,i,c){
+  const w=document.createElement("div");w.className="msg "+(m.role==="user"?"u":"a");
+  if(m.role==="user"){
+    if(m.files&&m.files.length){const F=document.createElement("div");F.className="files";
+      m.files.forEach(f=>{if(f.kind==="image"&&f.url){const im=document.createElement("img");im.src=f.url;im.alt=f.name;F.appendChild(im)}else F.appendChild(fileChip(f))});w.appendChild(F)}
+    if(m.content){const b=document.createElement("div");b.className="b";b.textContent=m.content;w.appendChild(b)}
+  }else{
+    w.insertAdjacentHTML("beforeend",AV());
+    const col=document.createElement("div");col.className="b";
+    const st=document.createElement("div");st.className="status";st.hidden=true;col.appendChild(st);
+    const body=document.createElement("div");body.className="body";col.appendChild(body);
+    const sr=document.createElement("div");sr.className="srcs";col.appendChild(sr);
+    if(m.err){body.innerHTML='<div class="err"></div>';body.firstChild.textContent=m.err}
+    else if(!m.content){body.innerHTML='<div class="dots"><span></span><span></span><span></span></div>'}
+    else{const r=md(m.content);body.innerHTML=r.html;col._codes=r.codes}
+    drawSources(sr,m.sources);
+    if(m.content&&!m.live){
+      const t=document.createElement("div");t.className="tools";
+      const cp=document.createElement("button");cp.innerHTML=ICO.copy;cp.setAttribute("aria-label","Copy reply");cp.onclick=()=>copy(m.content,cp);
+      t.appendChild(cp);
+      if(i===c.msgs.length-1){const rg=document.createElement("button");rg.innerHTML=ICO.redo;rg.setAttribute("aria-label","Regenerate");rg.onclick=()=>{if(busy)return;c.msgs.pop();ask()};t.appendChild(rg)}
+      col.appendChild(t);
+    }
+    w.appendChild(col);
+  }
+  return w;
+}
+function drawSources(el,list){
+  el.textContent="";if(!list||!list.length){el.hidden=true;return}el.hidden=false;
+  list.forEach(s=>{if(!/^https:\/\//.test(s.url))return;const a=document.createElement("a");a.href=s.url;a.target="_blank";a.rel="noopener";let host="";try{host=new URL(s.url).hostname.replace(/^www\./,"")}catch(e){}a.title=s.title;a.textContent=host||s.title;el.appendChild(a)});
+}
+function renderMsgs(){
+  const M=$("msgs"),c=chat();M.textContent="";
+  if(!c||!c.msgs.length){
+    M.innerHTML='<div class="hello">'+AV().replace('class="av"','')+'<h2></h2><p></p><div class="sugg"></div></div>';
+    M.querySelector("h2").textContent="Hi, I'm "+conf.name+". How can I help?";
+    M.querySelector(".hello p").textContent=WELCOME;
+    const S=M.querySelector(".sugg");
+    SUGGESTIONS.forEach(([a,b])=>{const btn=document.createElement("button");btn.innerHTML="<b></b><span></span>";btn.firstChild.textContent=a;btn.lastChild.textContent=b;btn.onclick=()=>{$("inp").value=b;send()};S.appendChild(btn)});
+    $("title").textContent="New chat";return;
+  }
+  $("title").textContent=c.title||"New chat";
+  c.msgs.forEach((m,i)=>M.appendChild(msgEl(m,i,c)));
+}
+function render(){renderList();renderMsgs();$("feed").scrollTop=$("feed").scrollHeight}
+
+function copy(text,btn){navigator.clipboard.writeText(text).then(()=>{const o=btn.innerHTML;btn.textContent="✓";setTimeout(()=>btn.innerHTML=o,1200)}).catch(()=>{})}
+$("msgs").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const col=b.closest(".b");const k=col._codes&&col._codes[+b.dataset.copy];if(k)navigator.clipboard.writeText(k.c).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)}).catch(()=>{})});
+
+function setBusy(v){busy=v;const s=$("send");s.innerHTML=v?ICO.stop:ICO.send;s.setAttribute("aria-label",v?"Stop":"Send");upd()}
+function upd(){$("send").disabled=!busy&&!$("inp").value.trim()&&!pending.length}
+
+// Build what is sent to the server: files go along with the message they were attached to.
+function toApi(m){
+  if(m.role==="assistant")return {role:"assistant",content:m.content};
+  const blocks=[];
+  (m.files||[]).forEach(f=>{
+    if(f.kind==="image"&&f.data)blocks.push({type:"image",media_type:f.mime,data:f.data});
+    else if(f.kind==="pdf"&&f.data)blocks.push({type:"pdf",name:f.name,data:f.data});
+    else if(f.kind==="text"&&f.text!=null)blocks.push({type:"textfile",name:f.name,text:f.text});
+    else blocks.push({type:"text",text:"[The user attached \""+f.name+"\" earlier; it's no longer available after a page reload.]"});
+  });
+  blocks.push({type:"text",text:m.content||(m.files&&m.files.length?"Please look at the attached file(s).":"")});
+  return {role:"user",content:blocks};
+}
+
+async function ask(){
+  const c=chat();if(!c)return;
+  const hist=c.msgs.filter(m=>(m.content||(m.files&&m.files.length))&&!m.err).map(toApi);
+  const a={role:"assistant",content:"",live:true,sources:[]};c.msgs.push(a);render();
+  const col=$("msgs").lastElementChild.querySelector(".b"),body=col.querySelector(".body"),st=col.querySelector(".status"),sr=col.querySelector(".srcs");
+  setBusy(true);ctrl=new AbortController();
+  const follow=()=>{const f=$("feed");if(f.scrollHeight-f.scrollTop-f.clientHeight<160)f.scrollTop=f.scrollHeight};
+  const show=()=>{if(!a.content)return;const r=md(a.content);body.innerHTML=r.html;col._codes=r.codes;follow()};
+  try{
+    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json","X-Access-Code":code},
+      body:JSON.stringify({messages:hist,model:$("model").value,webSearch:conf.webSearch&&$("web").getAttribute("aria-pressed")==="true"}),signal:ctrl.signal});
+    if(res.status===401){store.del("ismail.code");code="";showGate("Your access code is no longer valid.");throw new Error("Please enter your access code.")}
+    if(!res.ok){let msg="Sorry, something went wrong. Please try again.";try{msg=(await res.json()).error||msg}catch(e){}throw new Error(msg)}
+    const reader=res.body.getReader(),dec=new TextDecoder();let buf="";
+    for(;;){
+      const {done,value}=await reader.read();if(done)break;
+      buf+=dec.decode(value,{stream:true});let nl;
+      while((nl=buf.indexOf("\n"))>=0){
+        const line=buf.slice(0,nl);buf=buf.slice(nl+1);if(!line.trim())continue;
+        let ev;try{ev=JSON.parse(line)}catch(e){continue}
+        if(ev.t==="text"){if(ev.v){a.content+=ev.v;st.hidden=true;show()}}
+        else if(ev.t==="search"){st.hidden=false;st.innerHTML=ICO.globe+"<span></span>";st.lastChild.textContent=ev.q?"Searching: "+ev.q:"Searching the web…";follow()}
+        else if(ev.t==="sources"){for(const s of ev.v||[])if(!a.sources.some(x=>x.url===s.url))a.sources.push(s);drawSources(sr,a.sources);st.lastChild&&(st.lastChild.textContent="Reading results…")}
+        else if(ev.t==="error"){if(!a.content)a.err=ev.v;else a.content+="\n\n*"+ev.v+"*"}
+      }
+    }
+  }catch(e){
+    if(e.name!=="AbortError"&&!a.content)a.err=e.message&&e.message!=="Failed to fetch"?e.message:"Can't reach the server. Check your connection and try again.";
+  }
+  a.live=false;if(!a.sources.length)delete a.sources;
+  if(!a.content&&!a.err)c.msgs.pop();
+  setBusy(false);ctrl=null;save();render();
+}
+
+function send(){
+  if(busy){ctrl&&ctrl.abort();return}
+  const v=$("inp").value.trim();if(!v&&!pending.length)return;
+  let c=chat();
+  const title=(v||pending[0].name).slice(0,48);
+  if(!c){c={id:Date.now().toString(36),title,msgs:[]};chats.unshift(c);cur=c.id}
+  else{chats=[c,...chats.filter(z=>z!==c)]}
+  c.msgs=c.msgs.filter(m=>!m.err);
+  c.msgs.push({role:"user",content:v,files:pending});
+  $("inp").value="";pending=[];drawPending();grow();save();ask();
+}
+
+// ---------- Attachments ----------
+const TEXT_EXT=/\.(txt|md|csv|json|xml|html?|css|js|ts|py|java|c|cpp|cs|php|rb|go|rs|sql|ya?ml|log)$/i;
+const MAX_MB=8;
+function readFile(f){
+  return new Promise((ok,bad)=>{
+    if(f.size>MAX_MB*1024*1024)return bad(new Error(f.name+" is larger than "+MAX_MB+" MB."));
+    const r=new FileReader();
+    const isImg=/^image\/(png|jpeg|gif|webp)$/.test(f.type),isPdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name),isText=f.type.startsWith("text/")||TEXT_EXT.test(f.name)||f.type==="application/json";
+    if(!isImg&&!isPdf&&!isText)return bad(new Error(f.name+": only images, PDFs and text/code files are supported."));
+    r.onerror=()=>bad(new Error("Couldn't read "+f.name));
+    if(isText){r.onload=()=>ok({kind:"text",name:f.name,text:String(r.result)});r.readAsText(f)}
+    else{r.onload=()=>{const d=String(r.result);ok({kind:isImg?"image":"pdf",name:f.name||"pasted-image.png",mime:isImg?f.type:"application/pdf",data:d.slice(d.indexOf(",")+1),url:isImg?d:null})};r.readAsDataURL(f)}
+  });
+}
+async function addFiles(list){
+  for(const f of list){
+    if(pending.length>=5){flash("You can attach up to 5 files per message.");break}
+    try{pending.push(await readFile(f))}catch(e){flash(e.message)}
+  }
+  drawPending();
+}
+function flash(t){const n=$("note"),o=n.textContent;n.textContent=t;n.style.color="#d6331f";clearTimeout(flash.t);flash.t=setTimeout(()=>{n.textContent=o;n.style.color=""},4000)}
+function drawPending(){
+  const P=$("pend");P.textContent="";
+  pending.forEach((p,i)=>{const d=document.createElement("div");
+    if(p.kind==="image"){const im=document.createElement("img");im.src=p.url;im.alt=p.name;d.appendChild(im)}else d.appendChild(fileChip(p));
+    const x=document.createElement("button");x.type="button";x.textContent="✕";x.setAttribute("aria-label","Remove "+p.name);x.onclick=()=>{pending.splice(i,1);drawPending()};d.appendChild(x);P.appendChild(d)});
+  upd();
+}
+$("attach").onclick=()=>$("file").click();
+$("file").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
+const box=$("form");
+["dragenter","dragover"].forEach(t=>box.addEventListener(t,e=>{e.preventDefault();box.classList.add("drag")}));
+["dragleave","drop"].forEach(t=>box.addEventListener(t,e=>{e.preventDefault();box.classList.remove("drag")}));
+box.addEventListener("drop",e=>{if(e.dataTransfer.files.length)addFiles([...e.dataTransfer.files])});
+$("inp").addEventListener("paste",e=>{const fs=[...e.clipboardData.files];if(fs.length){e.preventDefault();addFiles(fs)}});
+
+// ---------- Input ----------
+function grow(){const t=$("inp");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,220)+"px";upd()}
+$("inp").addEventListener("input",grow);
+$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();send()}});
+box.addEventListener("submit",e=>{e.preventDefault();send()});
+$("newBtn").onclick=()=>{if(busy)return;cur=null;save();render();$("app").classList.remove("open");$("inp").focus()};
+$("menuBtn").onclick=()=>$("app").classList.add("open");
+$("scrim").onclick=()=>$("app").classList.remove("open");
+
+// ---------- Access code ----------
+function showGate(msg){$("gate").classList.add("show");$("gateErr").textContent=msg||"";setTimeout(()=>$("code").focus(),50)}
+$("gateForm").addEventListener("submit",async e=>{
+  e.preventDefault();const v=$("code").value.trim();if(!v)return;
+  try{const r=await fetch("/api/check-code",{method:"POST",headers:{"X-Access-Code":v}});
+    if(r.ok){code=v;store.set("ismail.code",v);$("gate").classList.remove("show");$("inp").focus()}
+    else $("gateErr").textContent=r.status===429?"Too many tries. Wait a few minutes.":"That code isn't right."}
+  catch(e){$("gateErr").textContent="Can't reach the server."}
+});
+
+// ---------- Start ----------
+render();
+fetch("/api/config").then(r=>r.json()).then(c=>{conf=c;applyConf();render();if(c.needsCode&&!code)showGate();else $("inp").focus()}).catch(()=>{applyConf()});
+}
+</script>
+</body>
+</html>
