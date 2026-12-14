@@ -303,3 +303,6 @@ app.listen(PORT, () => {
   console.log(`${BOT_NAME} is running at http://localhost:${PORT} (AI: ${PROVIDER})`);
   console.log(`Models: ${ENABLED_MODELS.map((k) => `${k}=${MODELS[k]}`).join(", ")} | web search: ${WEB_SEARCH ? "on" : "off"} | access code: ${ACCESS_CODE ? "on" : "off"}`);
 });
+
+// Lets hosts like Vercel run this app as a serverless function
+export default app;
